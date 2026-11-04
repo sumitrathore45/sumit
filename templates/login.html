@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<section class="login">
+ <div class="logo">
+  FPS
+ </div>
+ <h1>
+  Welcome to FPS ACCSOFT
+ </h1>
+ <p class="muted">
+  Sign in to your account
+ </p>
+ <form method="post">
+  <label>
+   Login type
+  </label>
+  <select name="role">
+   <option value="admin">
+    Admin
+   </option>
+   <option value="faculty">
+    Faculty
+   </option>
+   <option value="student">
+    Student
+   </option>
+  </select>
+  <label>
+   Mobile / Faculty ID / Roll Number
+  </label>
+  <input name="username" placeholder="Enter username" required=""/>
+  <label>
+   Password
+  </label>
+  <input name="password" placeholder="Enter password" required="" type="password"/>
+  <button>
+   Login
+  </button>
+ </form>
+ <p class="hint">
+  Admin: 9753285462 &middot; Password: @sumit321
+  <br/>
+  Student: Roll number is both username and initial password.
+ </p>
+</section>
+{% endblock %}

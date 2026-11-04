@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1>
+ Faculty Dashboard
+</h1>
+<p class="muted">
+ Only classes assigned to your faculty account are shown.
+</p>
+<div class="panel">
+ <h2>
+  My classes
+ </h2>
+ {% for c in classes %}
+ <p>
+  {{c.name}}
+  <a class="button" href="/faculty/class/{{c.id}}">
+   Mark attendance
+  </a>
+ </p>
+ {% else %}
+ <p>
+  No class assigned. Please contact admin.
+ </p>
+ {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1>
+ Faculty management
+</h1>
+<div class="panel">
+ <form class="grid" method="post">
+  <input name="username" placeholder="Faculty ID" required=""/>
+  <input name="password" placeholder="Temporary password" required=""/>
+  <button>
+   Create faculty account
+  </button>
+ </form>
+</div>
+<div class="panel">
+ <table>
+  <tr>
+   <th>
+    Faculty ID
+   </th>
+   <th>
+    Role
+   </th>
+   <th>
+    First login
+   </th>
+  </tr>
+  {% for f in faculty %}
+  <tr>
+   <td>
+    {{f.username}}
+   </td>
+   <td>
+    Faculty
+   </td>
+   <td>
+    {{'Password change required' if f.must_change else 'Active'}}
+   </td>
+  </tr>
+  {% endfor %}
+ </table>
+</div>
+{% endblock %}

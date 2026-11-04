@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1>
+ My Student Dashboard
+</h1>
+<div class="panel profile">
+ {% if student.photo %}
+ <img alt="Profile photo" src="{{url_for('static',filename='uploads/'+student.photo)}}"/>
+ {% endif %}
+ <div>
+  <h2>
+   {{student.name}}
+  </h2>
+  <p>
+   Roll: {{student.roll}} &middot; Class: {{student.class_name or 'Not assigned'}}
+  </p>
+  <p>
+   Attendance:
+   <b>
+    {{pct}}%
+   </b>
+  </p>
+ </div>
+</div>
+<div class="panel">
+ <h2>
+  Update profile photo
+ </h2>
+ <form action="/student/photo" enctype="multipart/form-data" method="post">
+  <input accept="image/png,image/jpeg,image/webp" name="photo" required="" type="file"/>
+  <button>
+   Upload photo
+  </button>
+ </form>
+</div>
+<div class="panel">
+ <h2>
+  My attendance
+ </h2>
+ <table>
+  <tr>
+   <th>
+    Date
+   </th>
+   <th>
+    Status
+   </th>
+  </tr>
+  {% for a in attendance %}
+  <tr>
+   <td>
+    {{a.day}}
+   </td>
+   <td>
+    {{a.status}}
+   </td>
+  </tr>
+  {% else %}
+  <tr>
+   <td colspan="2">
+    No attendance records yet.
+   </td>
+  </tr>
+  {% endfor %}
+ </table>
+</div>
+<div class="panel">
+ <h2>
+  My fees
+ </h2>
+ <table>
+  <tr>
+   <th>
+    Total
+   </th>
+   <th>
+    Paid
+   </th>
+   <th>
+    Due
+   </th>
+   <th>
+    Note
+   </th>
+  </tr>
+  {% for f in fees %}
+  <tr>
+   <td>
+    ₹{{f.amount}}
+   </td>
+   <td>
+    ₹{{f.paid}}
+   </td>
+   <td>
+    ₹{{f.amount-f.paid}}
+   </td>
+   <td>
+    {{f.note}}
+   </td>
+  </tr>
+  {% else %}
+  <tr>
+   <td colspan="4">
+    No fee records available.
+   </td>
+  </tr>
+  {% endfor %}
+ </table>
+</div>
+{% endblock %}

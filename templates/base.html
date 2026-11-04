@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   FPS ACCSOFT
+  </title>
+  <link href="{{url_for('static',filename='style.css')}}" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <a class="brand" href="/">
+    FPS
+    <b>
+     ACCSOFT
+    </b>
+   </a>
+   {% if session.uid %}
+   <nav>
+    {% if session.role=='admin' %}
+    <a href="/admin">
+     Dashboard
+    </a>
+    <a href="/admin/students">
+     Students
+    </a>
+    <a href="/admin/faculty">
+     Faculty
+    </a>
+    <a href="/admin/classes">
+     Classes
+    </a>
+    <a href="/admin/fees">
+     Fees
+    </a>
+    {% elif session.role=='faculty' %}
+    <a href="/faculty">
+     My Classes
+    </a>
+    {% else %}
+    <a href="/student">
+     My Dashboard
+    </a>
+    {% endif %}
+    <a href="/change-password">
+     Password
+    </a>
+    <a href="/logout">
+     Logout
+    </a>
+   </nav>
+   {% endif %}
+  </header>
+  <main>
+   {% for cat,msg in get_flashed_messages(with_categories=true) %}
+   <p class="flash {{cat}}">
+    {{msg}}
+   </p>
+   {% endfor %}
+
+{% block body %}
+
+{% endblock %}
+  </main>
+  <footer>
+   FPS ACCSOFT &middot; College Management System
+  </footer>
+ </body>
+</html>

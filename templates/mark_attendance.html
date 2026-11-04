@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1>
+ Attendance &middot; {{classroom.name}}
+</h1>
+<form method="get">
+ <label>
+  Date
+ </label>
+ <input name="day" type="date" value="{{day}}"/>
+ <button>
+  Load
+ </button>
+</form>
+<div class="panel">
+ <form method="post">
+  <input name="day" type="hidden" value="{{day}}"/>
+  <table>
+   <tr>
+    <th>
+     Roll
+    </th>
+    <th>
+     Name
+    </th>
+    <th>
+     Status
+    </th>
+   </tr>
+   {% for s in students %}
+   <tr>
+    <td>
+     {{s.roll}}
+    </td>
+    <td>
+     {{s.name}}
+    </td>
+    <td>
+     <select name="s{{s.id}}">
+      <option %}="" endif="" if="" s.status="Present" selected="" value="Present" {%="">
+       Present
+      </option>
+      <option %}="" endif="" if="" s.status="Absent" selected="" value="Absent" {%="">
+       Absent
+      </option>
+     </select>
+    </td>
+   </tr>
+   {% endfor %}
+  </table>
+  <button>
+   Save attendance
+  </button>
+ </form>
+</div>
+{% endblock %}

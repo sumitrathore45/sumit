@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1>
+ Classes
+</h1>
+<div class="panel">
+ <form class="grid" method="post">
+  <input name="name" placeholder="Class name e.g. B.Tech CSE 1st Year" required=""/>
+  <select name="faculty_id">
+   <option value="">
+    Assign faculty later
+   </option>
+   {% for f in faculty %}
+   <option value="{{f.id}}">
+    {{f.username}}
+   </option>
+   {% endfor %}
+  </select>
+  <button>
+   Add class
+  </button>
+ </form>
+</div>
+<div class="panel">
+ <table>
+  <tr>
+   <th>
+    Class
+   </th>
+   <th>
+    Assigned faculty
+   </th>
+  </tr>
+  {% for c in classes %}
+  <tr>
+   <td>
+    {{c.name}}
+   </td>
+   <td>
+    {{c.faculty or 'Not assigned'}}
+   </td>
+  </tr>
+  {% endfor %}
+ </table>
+</div>
+{% endblock %}

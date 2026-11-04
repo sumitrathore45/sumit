@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<h1>
+ Fees management
+</h1>
+<div class="panel">
+ <form class="grid" method="post">
+  <select name="student_id" required="">
+   <option value="">
+    Select student
+   </option>
+   {% for s in students %}
+   <option value="{{s.id}}">
+    {{s.roll}} - {{s.name}}
+   </option>
+   {% endfor %}
+  </select>
+  <input min="0" name="amount" placeholder="Total fee" required="" step="0.01" type="number"/>
+  <input min="0" name="paid" placeholder="Paid amount" step="0.01" type="number" value="0"/>
+  <input name="note" placeholder="Fee note"/>
+  <button>
+   Save fee record
+  </button>
+ </form>
+</div>
+<div class="panel">
+ <table>
+  <tr>
+   <th>
+    Student
+   </th>
+   <th>
+    Total
+   </th>
+   <th>
+    Paid
+   </th>
+   <th>
+    Due
+   </th>
+   <th>
+    Note
+   </th>
+  </tr>
+  {% for f in fees %}
+  <tr>
+   <td>
+    {{f.roll}} - {{f.name}}
+   </td>
+   <td>
+    ₹{{f.amount}}
+   </td>
+   <td>
+    ₹{{f.paid}}
+   </td>
+   <td>
+    ₹{{f.amount-f.paid}}
+   </td>
+   <td>
+    {{f.note}}
+   </td>
+  </tr>
+  {% endfor %}
+ </table>
+</div>
+{% endblock %}
